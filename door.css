@@ -1,0 +1,46 @@
+/* 山月 · 泥音之门 | two separate leaves, animated brand seal */
+#gate{position:fixed;inset:0;z-index:120;overflow:hidden;isolation:isolate;--diam:min(79vw,64svh);--gold:#f1c17b;pointer-events:auto;touch-action:none;color:#ffe9b9}
+#gate[hidden]{display:none}
+body.shut{overscroll-behavior:none}
+.doors,.leaf,.face,.inlay,.ribbon,.groove,.grit,.joint,.axis,.seal-back,.dial,.signature,.ring,.seam-glow{position:absolute;inset:0;pointer-events:none}
+.doors{overflow:hidden}
+.leaf{width:calc(50% + 1px);will-change:transform;overflow:hidden;background:#76371e;isolation:isolate}
+.west{right:auto;transform:translateX(-101%)}.east{left:auto;transform:translateX(101%)}
+.face{background:radial-gradient(ellipse at 100% 50%,transparent 5%,#47120637 46%,#190d0acc 107%),linear-gradient(90deg,#2b0d0a4f,transparent 76%,#fca35013),url(a/clay.webp) right center/cover}
+.east .face{transform:scaleX(-1)}
+.face:before{content:"";position:absolute;inset:0;border-right:2px solid #ffd492;box-shadow:inset -6px 0 0 #32100999,inset -7px 0 0 #cf7b42aa,inset -18px 0 35px #14060433}
+.face:after{content:"";position:absolute;inset:3.4% 3.2% 3.4% 4%;border:1px solid #edaf6675;outline:1px solid #cb804351;outline-offset:5px}
+.leaf:after{opacity:.26}
+.inlay{background:#200a04;mask:url(a/horn-mask.svg) right center/min(34vw,450px) auto;opacity:.106}
+.ribbon{margin:auto 0;opacity:0;transform-origin:right center}
+.band25{top:0;bottom:auto;height:24%;background:linear-gradient(#411c09,#ffbb73 85%);mask:url(a/horn-mask.svg) right bottom/min(29vw,34svh) auto}
+.band16{top:21%;bottom:21%;left:6%;right:auto;width:min(11vw,14vh);background:#f5b96b;mask:url(a/hole-mask.svg) left center/min(16vw,23vh) auto}
+.band23{top:auto;bottom:1%;height:24%;background:linear-gradient(#ffba60,#51200e);mask:url(a/wave-mask.svg) right top/min(57vw,75vh) auto}
+.groove{opacity:.87;width:100%;height:100%;overflow:visible}
+.axis{width:var(--diam);height:var(--diam);margin:auto;isolation:isolate}
+.seal-back{inset:12%;background:radial-gradient(ellipse at 52% 25%,#af5a31,#6a2c19 53%,#330e09);box-shadow:0 14px 32px #2d090677,inset 0 0 10px 1px #2d0906, inset 0 3px 2px #ffca7b;outline:1px solid #f0b972;border:4px double #51200c;border-radius:50%;overflow:hidden}
+.seal-back:before{content:"";position:absolute;inset:0;background:url(a/clay.webp) center/cover;opacity:.47;mix-blend-mode:overlay}
+.seal-back:after{content:"";position:absolute;inset:4%;border-radius:50%;border:1px solid #f7c27799;outline:1px solid #f0c27955;outline-offset:5px}
+.dial{width:100%;height:100%;overflow:visible;fill:none;stroke:var(--gold);stroke-width:.9}
+.signature{width:52%;margin:auto;aspect-ratio:694/594;overflow:visible}
+.signature #artwork{stroke:#ffe4a3;stroke-width:3.4;stroke-linecap:round}
+.signature .waves{stroke:#ffdf91;fill:none;stroke-width:3}
+.signature .waves circle{opacity:0}
+.ring{inset:0;transform-origin:center;opacity:0}
+.ring svg{height:100%;overflow:visible}
+.bead{fill:#52200c;stroke-width:2;stroke:#ffeab2}
+.bead.arrived{fill:#ffdf95;stroke:#fff4cb}
+.joint{margin:auto;width:2px;background:linear-gradient(transparent,#ffcf76 25%,#fffdd1 50%,#ffbf58 75%,transparent);opacity:0;box-shadow:0 0 12px 3px #ffc46dcc,0 0 54px 11px #ff914585}
+.seam-glow{background:radial-gradient(ellipse at center,#ffd59aab,transparent 68%);width:min(40vw,400px);margin:auto;opacity:0;mix-blend-mode:screen}
+.grit b{position:absolute;border-radius:50%;background:#ffdd8e;box-shadow:0 0 4px #ffb358;opacity:0}
+#skipGate{position:absolute;bottom:max(3.4vh,env(safe-area-inset-bottom));right:5.1%;color:#ffebc5;font-size:15px;letter-spacing:.16em;gap:12px;min-width:92px;text-shadow:0 1px 3px #321410;background:#2a100a88;padding:0 13px;border:1px solid #ffc28170;border-radius:25px}
+#skipGate svg{width:18px}
+#gate.reduced .leaf,#gate.reduced .ring,#gate.reduced .grit,#gate.reduced #skipGate,#gate.reduced .joint{display:none}
+#gate.reduced .doors{background:#612417 url(a/clay.webp) center/cover}
+#gate.reduced .signature #artwork{fill-opacity:1!important;stroke-width:0}
+#problem{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap}
+#problem button{margin-left:0;min-width:44px}
+@media(min-width:800px){#gate{--diam:min(61vh,62vw)}#skipGate{font-size:16px}}
+@media(max-width:560px){.band16{width:12vw;mask-size:27vw auto;top:24%;bottom:24%}.band25{mask-size:45vw auto}.band23{mask-size:80vw auto}.inlay{mask-size:61vw auto}.face:after{inset:2.2% 6% 2.2% 7%}}
+@media(prefers-reduced-motion:reduce){[data-show]{display:none!important}}
+

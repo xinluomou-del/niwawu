@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" width="474" height="492" viewBox="0 0 474 492" overflow="hidden">
+<title>泥哇呜 · A25 牛角连续纹 / v001</title>
+<desc>NI WA WU / Editable repeat 474 × 492. Edit the master group. Keep the canvas dimensions.</desc>
+<defs>
+<linearGradient id="hornClay" x1="0" y1="0" x2="0" y2="1">
+  <stop stop-color="#AE5121"/><stop offset=".56" stop-color="#A44C20"/><stop offset="1" stop-color="#AA5021"/>
+</linearGradient>
+<linearGradient id="hornOcher" x1="0" y1="0" x2="0" y2="1">
+ <stop stop-color="#B66525"/><stop offset="1" stop-color="#CC8633"/>
+</linearGradient>
+<clipPath id="page"><rect x="0" y="0" width="474" height="492"/></clipPath>
+</defs>
+
+<g id="art" clip-path="url(#page)">
+<g id="master" inkscape:label="牛角连续纹 · 编辑母题"><g id="horn-row" transform="translate(237 0)">
+  <g id="horn-pair" fill="url(#hornClay)">
+    <g id="horn-left">
+      <path d="M-124 15 C-162 42 -168 76 -140 107 C-158 128 -185 141 -213 136 C-230 84 -188 35 -124 15Z"/>
+      <path d="M-136 112 Q-132 116 -127 119 C-142 143 -173 161 -203 159 Q-208 152 -211 146 C-182 150 -151 135 -136 112Z"/>
+      <path d="M-123 123 Q-117 127 -111 130 C-123 156 -153 175 -182 179 Q-191 173 -198 165 C-171 171 -137 148 -123 123Z"/>
+    </g>
+    <use xlink:href="#horn-left" transform="scale(-1 1)"/>
+    <path id="horn-brow" d="M-103 118 Q-59 72 0 72 Q59 72 103 118 C85 123 60 91 0 91 C-60 91 -85 123 -103 118Z"/>
+    <path id="horn-sprout" fill-rule="evenodd" d="
+    M-171 186 Q-120 177 -101 136 C-72 143 -55 110 0 110 C55 110 72 143 101 136 Q120 177 171 186
+    C134 203 39 218 0 294 C-39 218 -134 203 -171 186Z
+    M0 228 C-14 191 -43 158 -85 159 C-56 143 -23 162 -5.5 190 L-5.5 174 Q-18 153 -48 142 Q-31 133 -5.5 160 L-5.5 134 A5.5 5.5 0 0 1 5.5 134 L5.5 160 Q31 133 48 142 Q18 153 5.5 174 L5.5 190 C23 162 56 143 85 159 C43 158 14 191 0 228Z"/>
+  </g>
+  <path id="horn-crown" fill="url(#hornOcher)" d="M-139 -1 C-90 -33 -55 -27 0 -70 C55 -27 90 -33 139 -1 C96 -6 38 -8 0 -39 C-38 -8 -96 -6 -139 -1Z"/>
+  <circle id="horn-bead" cx="0" cy="30" r="21" fill="url(#hornClay)"/>
+</g>
+<g id="horn-offset" transform="translate(0 246)">
+  <use xlink:href="#horn-pair"/>
+  <use xlink:href="#horn-crown"/>
+  <path id="horn-diamond" fill="url(#hornOcher)" d="M0 -9 Q-8 18 -31 29 Q-8 42 0 66 Q8 42 31 29 Q8 18 0 -9Z"/>
+</g></g>
+<g id="wrap" inkscape:label="跨界副本 · 随母题联动">
+<use xlink:href="#master" x="-474" y="-492"/>
+<use xlink:href="#master" x="-474" y="0"/>
+<use xlink:href="#master" x="-474" y="492"/>
+<use xlink:href="#master" x="0" y="-492"/>
+<use xlink:href="#master" x="0" y="492"/>
+<use xlink:href="#master" x="474" y="-492"/>
+<use xlink:href="#master" x="474" y="0"/>
+<use xlink:href="#master" x="474" y="492"/>
+</g></g></svg>

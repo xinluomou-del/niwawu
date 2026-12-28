@@ -1,0 +1,36 @@
+#toggleMix{border-bottom:1px solid currentColor;color:#793921;font-size:14px}
+body:has(#soundEntry:not([hidden])){overflow:hidden}
+#soundEntry{position:fixed;inset:0;z-index:220;overflow:auto;display:grid;grid-template-rows:auto 1fr auto;justify-items:center;background:radial-gradient(ellipse 72% 92% at 50% 28%,#466858,#193d35 48%,#09241f 94%);padding:max(22px,4svh,env(safe-area-inset-top)) 6vw max(22px,env(safe-area-inset-bottom));color:#ffefcf;isolation:isolate}
+#soundEntry:before,#soundEntry:after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none}
+#soundEntry:before{background:var(--texture);opacity:.15;mix-blend-mode:soft-light}
+#soundEntry:after{background:url(a/10.svg) center bottom/auto min(48svh,550px) repeat-x;opacity:.36;mask-image:linear-gradient(transparent 36%,black)}
+#soundEntry .soundBrand{width:clamp(108px,11vw,158px);justify-self:start}
+.soundCenter{align-self:center;text-align:center;display:flex;flex-direction:column;align-items:center;gap:8px;margin-block:32px}
+.soundSeal{width:clamp(82px,15svh,180px);aspect-ratio:1;border:1px solid #ffdb9680;border-radius:50%;display:grid;place-items:center;margin-bottom:clamp(18px,4svh,46px);background:#deb374;box-shadow:0 0 0 8px #18332d33,0 0 0 9px #e4c79666,0 0 0 24px #15342d11,0 0 0 25px #fed28729,0 0 95px #fbc86c26}
+.soundSeal img{width:60%;filter:brightness(0) saturate(100%) invert(19%) sepia(22%) saturate(950%) hue-rotate(112deg)}
+.earmark{font-size:14px;letter-spacing:.34em;padding-left:.34em;color:#eec687}
+#soundEntry h1{margin:0;font:400 clamp(64px,min(12.8svh,18vw),142px)/1.15 var(--ser);letter-spacing:.23em;text-indent:.23em}
+.soundCenter p{margin:4px 0 clamp(13px,3.5svh,38px);font:clamp(15px,1.55vw,20px)/1.8 var(--ser);letter-spacing:.12em}
+#enterMusic{min-width:204px;min-height:54px;border:1px solid #f6dca1;background:#f7d59a;color:#19362e;letter-spacing:.15em;border-radius:40px;font-size:17px}
+#enterMusic i{font:13px system-ui}
+#enterMusic:focus-visible{outline-color:#f6dca1;outline-offset:6px}
+#enterMusic:hover{background:#fff0c9}
+#enterQuiet{font-size:14px;letter-spacing:.12em}
+.soundFoot{padding:0 8px;display:block;font-size:12px;color:#f0dcc3;text-align:center;letter-spacing:.07em}
+#soundIssue{position:fixed;inset:auto 5vw 7vh;z-index:165;background:#142e29;color:#ffe5b5;border:1px solid #daa463;text-align:center;padding:4px 10px}#soundIssue button{margin-left:12px;text-decoration:underline}
+.mixRoom{background:#f0e3cd;color:#583022;display:grid;grid-template-columns:42% 50%;gap:8%;padding:65px max(8vw,(100vw - 1160px)/2);align-items:center}
+.mixNames span,.mixNames small{color:#824328;letter-spacing:.15em;font-size:14px}
+.mixNames h2{font:400 clamp(40px,4.5vw,68px)/1.4 var(--ser);margin:10px 0}
+.mixNames p{font-size:16px;line-height:1.8;margin:0 0 10px;max-width:24em}
+.mixDesk>div{display:flex;justify-content:space-between;align-items:center;gap:18px;border-bottom:1px solid #77402955;padding:12px 0}
+.mixDesk input{accent-color:#99442d;flex:1;min-width:50px;max-width:220px;height:44px;width:30%}
+.mixDesk label{white-space:nowrap;font-size:15px}
+.mixDesk button{color:#853d22}
+.mixDesk>div:last-child{border:0}
+.mixDesk #testDoor{background:#803d26;padding:0 18px;border-radius:30px;color:#fff3e1}
+#directory .links{margin:4vh 0}
+#directory{overflow-y:auto}
+@media(max-width:800px){.mixRoom{grid-template-columns:1fr;gap:15px;padding:42px 6vw}.mixDesk>div{gap:9px}.mixDesk label,.mixDesk button{font-size:14px}.soundFoot{font-size:11px}}
+@media(max-height:555px){.soundSeal{display:none}.soundCenter{margin-block:8px}.soundCenter p{margin:0 0 5px}.soundCenter{gap:3px}#soundEntry h1{font-size:46px}#enterMusic{min-height:44px}}
+
+#soundEntry .soundFoot{display:flex;align-items:center;justify-content:center;gap:3px 26px;flex-wrap:wrap;line-height:1.65} .soundFoot span{white-space:nowrap}

@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="推开泥音之门，观赏宁夏泥哇呜的三种器形，聆听展厅配乐《山月回声》，遇见哇宝的四种形态。">
+<meta name="theme-color" content="#0e2824">
+<title>泥哇呜 · 宁夏数字非遗体验馆</title>
+<link rel="icon" href="a/seal.svg">
+<link rel="stylesheet" href="a/niwawu.css">
+<link rel="stylesheet" href="lib/swiper-bundle.min.css">
+<link rel="stylesheet" href="hall.css">
+<link rel="stylesheet" href="rooms.css">
+<link rel="stylesheet" href="spirits.css">
+<link rel="stylesheet" href="gallery.css">
+<link rel="stylesheet" href="door.css">
+<link rel="stylesheet" href="objects.css">
+<link rel="preload" href="a/clay.webp" as="image">
+<link rel="preload" href="a/mashanzheng.woff2" as="font" type="font/woff2" crossorigin>
+<script>document.documentElement.dataset.plan='A'</script>
+<script defer src="lib/gsap.min.js"></script>
+<script defer src="lib/ScrollTrigger.min.js"></script>
+<script defer src="lib/swiper-bundle.min.js"></script>
+<script defer src="grain.js"></script>
+<script defer src="audio/sound.js"></script>
+
+<script defer src="art.js"></script>
+<script defer src="spirits.js"></script><script defer src="door.js"></script><script defer src="gallery.js"></script><script defer src="hall.js"></script>
+<script defer src="objects.js"></script>
+<link rel="stylesheet" href="entry.css">
+</head>
+<body>
+<div id="soundEntry" role="dialog" aria-modal="true" aria-labelledby="welcomeTitle">
+  <img class="soundBrand" src="a/brand.svg" alt="泥哇呜">
+  <div class="soundCenter">
+   <div class="soundSeal"><img src="a/seal.svg" alt=""></div>
+   <div class="earmark">宁夏 · 数字非遗体验馆</div>
+   <h1 id="welcomeTitle">山月</h1>
+   <p>随《山月回声》，推开泥音之门</p>
+   <button id="enterMusic"><i aria-hidden="true">▶</i>有声入展</button>
+   <button id="enterQuiet">静音入展</button>
+  </div>
+  <div class="soundFoot"><span>《山月回声》国风合奏版　01:44</span><span>《泥音之门》开门声　00:05</span></div>
+</div>
+<div id="soundIssue" hidden role="status"><span></span><button>重新开启</button></div>
+
+<a class="skip" href="#story">跳到展览正文</a>
+<header>
+<a class="logo" href="#home" aria-label="泥哇呜，回到序厅"><img src="a/brand.svg" alt="泥哇呜"><img src="a/l3.svg" alt="泥哇呜"></a>
+<nav aria-label="展览"><a href="#home">序厅</a><a href="#story">观器</a><a href="#mix">声音</a><a href="#spirit">哇宝</a><a href="#sources">出处</a></nav>
+<div class="tools"><button id="music" data-sound-toggle aria-label="音效开关"><i aria-hidden="true"><b></b><b></b><b></b><b></b><b></b><b></b><b></b></i><span>音效</span></button>
+<button id="menu" aria-label="展览目录" aria-haspopup="dialog"><i></i></button></div>
+</header>
+<div id="quick" hidden><button id="soundFloat" data-sound-toggle aria-label="音效开关"><svg viewBox="0 0 28 28" width="25" height="25" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M4 11h4l6-5v16l-6-5H4z"/><path class="on" d="M18 10q4 4 0 8M21 7q7 7 0 14"/><path class="mute" d="M18 11l6 6m0-6-6 6"/></svg></button>
+<button id="quickMenu" aria-haspopup="dialog" aria-label="展览目录"><svg width="23" height="23" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M2 8H22M2 16H22"/></svg></button></div>
+<dialog id="directory" aria-label="展览目录">
+<button class="close" aria-label="关闭">×</button>
+<div class="links"><a href="#home">序厅</a><a href="#story">器物与纹饰</a><a href="#mix">配乐与音效</a><a href="#spirit">遇见哇宝</a><a href="#sources">资料出处</a></div>
+<button type="button" data-show>重看泥音之门　↗</button>
+</dialog>
+<main id="hall">
+<section id="home" tabindex="-1" aria-label="泥哇呜序厅">
+<div class="world" aria-hidden="true"><div class="peaks"></div><div class="sunlight"></div><div class="glow"></div><div class="range"></div><div class="vapour"></div><div class="near"></div><div class="imprint"></div></div>
+<div id="sky" aria-hidden="true"><div class="moon"></div></div>
+<div class="echo" aria-hidden="true"></div>
+<div class="heading">
+<h1 aria-label="泥哇呜"><span>泥</span><span>哇</span><span>呜</span></h1>
+<span class="stamp">宁夏</span>
+<p>宁夏民间吹奏乐器</p>
+</div>
+<div class="vessels swiper" role="region" aria-label="三种器形，左右滑动或使用方向键" tabindex="0"><div class="swiper-wrapper"></div></div>
+<div class="silt" aria-hidden="true"></div><div class="lake" aria-hidden="true"></div>
+<div class="herofooter">
+<div class="label"><div class="edition"><em>01</em><i></i>03</div><div class="shape" role="status">双角尖底</div></div>
+<div class="arrows"><button id="prev" aria-label="上一件器物"></button><button id="next" aria-label="下一件器物"></button></div>
+</div>
+<a class="enter" href="#story"><span>入展</span><svg width="23" height="30" viewBox="0 0 23 30" aria-hidden="true"><path d="M11.5 1V26M2 17Q10 19 11.5 28Q13 19 21 17" fill="none" stroke="currentColor"/></svg></a>
+</section>
+<section id="story" tabindex="-1">
+<div class="reflection" aria-hidden="true"></div>
+<div class="chapter">
+<span class="place">宁夏回族自治区　/　传统音乐</span>
+<h2>泥土有声</h2>
+<p>在宁夏，人们把泥捏成可以吹响的乐器。国家级非遗项目“回族民间器乐”的档案里，哇呜和咪咪、口弦一同出现。</p>
+<div class="studySwitch" role="group" aria-label="器物查看方式">
+<button id="to3d" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 22 7.5v10L12 23 2 17.5v-10ZM2 7.5l10 5.6 10-5.6M12 13v10"/></svg>三维观器</button>
+<button id="toPhoto" aria-pressed="false">参考原图</button></div>
+<p id="studyNote">依单张参考图塑形，背面与厚度为推定。</p>
+</div>
+<figure class="specimen"><div class="studyFrame">
+<div class="inspect"></div><div id="objMount" hidden></div>
+</div>
+<div class="studyControls">
+<div id="objTools" hidden role="group" aria-label="器物三维操作">
+<button data-action="turn" aria-label="转向侧面" title="转动四分之一圈"><svg viewBox="0 0 26 24" aria-hidden="true"><path d="M9 4l4 3-4 3m4-3C6 7 2 9 2 12s4 5 11 5 11-2 11-5c0-2-2-3-5-4M13 14v6"/></svg></button>
+<button data-action="out" aria-label="缩小">−</button>
+<button data-action="in" aria-label="放大">＋</button>
+<button data-action="reset">复位</button>
+</div>
+<button id="zoom" hidden aria-pressed="false">放大刻纹　＋</button>
+<span id="objNotice" role="status"></span><button id="objRetry" hidden>重试三维</button>
+</div>
+<figcaption><strong></strong><p></p></figcaption>
+<div class="chooser" aria-label="切换展品"><button>双角</button><button>鱼形</button><button>凸圈</button></div></figure>
+</section>
+<section id="mix" tabindex="-1" class="mixRoom" aria-labelledby="mixTitle">
+ <div class="mixNames">
+  <span>展厅配乐　/　国风合奏　01:44</span>
+  <h2 id="mixTitle">山月回声</h2>
+  <p>陶土吹奏的长音先起，古筝与琵琶的拨弦接住余韵。弓弦声渐近，末尾又回到开头的几声轻拨。</p>
+  <small id="scoreState" role="status"></small>　<button id="toggleMix" type="button" data-sound-toggle>开启声音</button>
+ </div>
+ <div class="mixDesk">
+  <div><label for="scoreGain">背景音乐</label><input type="range" id="scoreGain" data-mix="bed" value="64" aria-label="背景音乐音量"></div>
+  <div><label for="doorGain">开门音效</label><input type="range" id="doorGain" data-mix="door" value="100" aria-label="开门音效音量"></div>
+  <div><button type="button" id="testDoor">试听开门声</button><button type="button" data-show>重看泥音之门　↗</button></div>
+ </div>
+</section>
+<section id="spirit" tabindex="-1" aria-labelledby="fourTitle">
+<div class="vista">
+<canvas id="hillscape" aria-hidden="true"></canvas>
+<div class="silk" aria-hidden="true"></div>
+<div class="wa-mast">
+ <a href="#home" aria-label="泥哇呜，回到序厅"><img src="a/brand.svg" alt="泥哇呜"></a>
+ <span>哇宝三维展厅</span>
+</div>
+<div class="costumes">
+ <div class="foot-ring" aria-hidden="true"><i></i></div>
+ <div id="look" tabindex="0" role="region" aria-label="哇宝三维模型。左右键旋转，加减键缩放，零键复位。">
+ <img src="a/wa1.webp" id="still" alt="哇宝泥土形态正面" decoding="async" loading="lazy">
+ </div>
+ <div id="lenses" role="group" aria-label="选择细节视角" hidden><button>双角</button><button>巾扣</button><button>腹纹</button></div>
+ <div class="wait" role="status" aria-live="polite"><span></span><button type="button" hidden>重试</button></div>
+ <div class="orbit-hint"><svg viewBox="0 0 56 16" fill="none" stroke="currentColor" aria-hidden="true"><path d="M1 8h54m-8-6 8 6-8 6M9 2 1 8l8 6"/></svg><span>左右拖动</span><span>360°</span></div>
+</div>
+<div class="legend">
+ <div class="chapter-label"><span>哇宝</span>四种形态</div>
+ <h2 id="fourTitle">一器四象</h2>
+ <p class="prelude">从一件双角泥哇呜出发，把泥土、山峦、日光和乐声，藏进哇宝的四条围巾里。</p>
+</div>
+<div class="ipbar"><div role="status"><h3></h3><p></p></div></div>
+<div class="moves" role="group" aria-label="模型操作">
+<button id="spin" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="m8 3 4 3-4 3m4-3C5 6 2 9 2 12s4 6 10 6 10-3 10-6c0-2-2-4-5-5M12 12v3m-4-3v2m8-2v2"/></svg><span>自动旋转</span></button>
+<button id="closer" aria-controls="lenses" aria-expanded="false" aria-pressed="false"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M7 10h6m-3-3v6"/></svg><span>看细节</span></button>
+<button id="centered"><svg viewBox="0 0 24 24"><path d="M4 10a8.3 8.3 0 1 1 1 7M4 4v6h6"/><circle cx="12" cy="12" r="2"/></svg>复位</button>
+</div>
+<div class="forms" role="group" aria-label="切换哇宝形态">
+<button data-role="0" aria-pressed="true"><img src="a/tiny1.webp" alt="" width="60" height="60"><span>泥土</span></button>
+<button data-role="1" aria-pressed="false"><img src="a/tiny2.webp" alt="" width="60" height="60"><span>山野</span></button>
+<button data-role="2" aria-pressed="false"><img src="a/tiny3.webp" alt="" width="60" height="60"><span>暖阳</span></button>
+<button data-role="3" aria-pressed="false"><img src="a/tiny4.webp" alt="" width="60" height="60"><span>音律</span></button>
+</div>
+<button id="unfold" aria-controls="originNote" aria-expanded="false">纹样与来处<svg viewBox="0 0 20 20"><path d="M4 7l6 6 6-6"/></svg></button>
+</div>
+<div id="originNote" hidden>
+ <div><span>一器四象　/　哇宝</span><h3></h3></div>
+ <p></p>
+ <p>哇宝的双角、头顶吹口和腹部四孔取自品牌对双角泥哇呜的造型提炼。真实器物的音孔数量和位置随器型而异。<a href="#story">回到器物展厅　↗</a></p>
+</div>
+</section>
+<footer id="sources" tabindex="-1">
+<img src="a/type.svg" alt="泥哇呜">
+<p>让泥土拥有声音，让传统走向未来。</p>
+<details><summary>资料出处与声音说明</summary>
+<p>2006 年第一批国家级非遗项目“回族民间器乐”，编号 Ⅱ-63。四点为品牌设计提炼，实物孔数和位置因器型而异。器物三维形态依据项目单视图重建。未见面、厚度与孔深为推定，模型不代表实物尺寸或内部声学结构。山水远景为数字创作，线条为声波意象。</p>
+<p>展厅背景音乐《山月回声》为参考吹奏音色创作的原创器乐配乐，非民间曲目实录。门扇开合与点按的声音为数字创作。</p>
+<a href="https://www.ihchina.cn/project_details/12588/" target="_blank" rel="noopener">国家级项目档案 ↗</a>　<a href="https://www.ihchina.cn/ccr_detail/993/" target="_blank" rel="noopener">制作与传承记录 ↗</a></details>
+<button data-show>重看泥音之门</button>　<a href="#home">返回序厅 ↑</a>
+</footer>
+</main>
+<div id="gate" hidden role="dialog" aria-label="泥音之门" aria-modal="true">
+<div class="doors" aria-hidden="true"><div class="leaf west"></div><div class="leaf east"></div><div class="joint"></div>
+<div class="axis"></div><div class="grit"></div></div>
+<button id="skipGate" type="button">跳过 <svg width="18" height="14" viewBox="0 0 18 14" aria-hidden="true"><path d="M2 2l9 5-9 5zm13 0v10" stroke="currentColor" stroke-width="1.4" fill="none"/></svg></button></div>
+<div id="problem" role="status" hidden>部分内容暂时不可用，可继续阅读。<button>重新加载</button><button aria-label="关闭提示">×</button></div>
+</body></html>

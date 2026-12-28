@@ -1,0 +1,95 @@
+dialog{color:var(--iv);background:radial-gradient(ellipse at 100% 60%,#395344,#0a221f 90%);height:100dvh;max-height:none;width:min(100%,490px);max-width:100%;border:none;margin:0 0 0 auto;padding:9vh 8%}
+dialog::backdrop{background:#031412cc}
+.close{font:32px Georgia;position:absolute;right:7%;top:var(--top);width:48px}
+.links{display:grid;margin:7vh 0}.links a{font:clamp(22px,3.5vh,32px) var(--ser);justify-content:start;padding:1.6vh 0;border-bottom:1px solid #ccaf7c55}
+.plans{display:flex;flex-wrap:wrap;gap:15px}.plans a[aria-current]{color:#ffcc8c;border-bottom:1px solid}
+#story,#spirit,#lab{position:relative;isolation:isolate;display:grid;align-items:center;padding:75px 8vw;gap:38px;overflow:hidden}
+#story{background:linear-gradient(155deg,#e3caab,var(--iv) 55%,#dec7a7);color:#5b3121}
+#story:before,#spirit:before,#lab:before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none}
+#story:before{background:url(a/10.svg) right bottom/auto 32% repeat-x;mask-image:linear-gradient(transparent 68%,black);mix-blend-mode:multiply;opacity:.18}
+#story:after{opacity:.43;mix-blend-mode:soft-light}
+#story,#spirit{contain:paint}
+#spirit:before,.ip{transform:translateZ(0)}
+.chapter h2{font-weight:400}
+.heading .stamp{z-index:1}
+@media(max-width:480px){#story,#spirit{padding-block:49px;gap:22px}.chapter p{line-height:1.85}.chapter h2{margin-block:14px}.chapter button{margin-top:10px}.inspect{height:min(64vw,39svh)}}
+
+.place{letter-spacing:.18em;font-size:13px}
+.chapter h2,#lab h1{font:400 clamp(45px,11vw,100px)/1.3 var(--ser);margin:21px 0}
+.chapter p,.benchintro p,.testaudio p{font-size:16px;line-height:2.1;max-width:30em}
+.chapter button,footer a,.row button,.testaudio button,.row a{margin-top:24px;border-bottom:1px solid;letter-spacing:.08em}
+.inspect{width:100%;height:min(75vw,46svh);overflow:hidden;position:relative}
+.inspect .pot{transition:transform .55s ease}
+.inspect.large .pot{transform:scale(2.5)}
+.specimen figcaption{text-align:center}.specimen p,.ipbar p{font-size:14px;line-height:1.8;margin:8px auto;max-width:28em}
+.specimen strong,.ipbar h3{font:23px var(--ser);letter-spacing:.16em}
+.chooser{display:flex;justify-content:center;gap:21px;margin-top:23px}
+.chooser button{min-width:55px;border-bottom:2px solid transparent}
+.chooser [aria-pressed=true]{border-color:currentColor;color:var(--red)}
+#spirit{background:radial-gradient(ellipse at 60% 60%,#974728,#59271a 76%,#391612)}
+#spirit:before{background:url('a/16.svg') 50%/min(75vw,430px);mix-blend-mode:multiply;opacity:.14}
+.costumes{min-width:0;position:relative}.ip{touch-action:pan-y;cursor:grab}
+.ip:before{content:"";position:absolute;background:#E7B266;border-radius:50%;inset:4% 0;width:min(83%,41svh);margin:auto;aspect-ratio:1;max-height:100%;opacity:.9}
+.ip canvas{width:min(92%,44svh);aspect-ratio:1;object-fit:contain;transform:translateZ(0)}
+.ipbar{display:grid;grid-template-columns:46px 1fr 46px;align-items:center;gap:9px;text-align:center;min-height:116px}
+footer{text-align:center;padding:80px 8vw 58px;background:linear-gradient(#0c2523,#081916);position:relative;isolation:isolate}
+footer img{width:134px;margin:0 auto 28px}
+footer details{margin:24px auto 8px;max-width:570px}footer details p{text-align:left;margin-top:22px}
+summary{cursor:pointer;padding:12px}
+footer a{font-size:14px}
+#lab{padding-top:126px;min-height:100svh;background:linear-gradient(165deg,#041715a8,#0a2522df 42%,#152b26f4),url(a/field.png) 47% bottom/cover}
+#lab:before{background:url(a/25.svg) center/258px;mix-blend-mode:multiply;opacity:.18}
+#lab h1{font-size:clamp(46px,7vw,95px)}
+#lab h2{font:30px var(--ser);margin-bottom:20px}
+#lab button,#lab a{margin-top:10px}
+.bench{display:grid;align-items:center;gap:50px}
+.bench>*{min-width:0}
+.row{display:flex;gap:18px;align-items:baseline;flex-wrap:wrap}
+#slow[aria-pressed=true]{color:#fad08b}
+#gain{accent-color:var(--s);width:40%;vertical-align:middle;height:44px}
+#state,#lab #soundnote{color:var(--s);font-size:14px}
+#wave{height:94px;margin-top:20px}#clock{font:16px Georgia}
+#lab #soundnote{margin-top:18px}
+.trials{min-width:0;width:100%;border-top:1px solid #d8b98c75;padding-top:44px}
+[data-nww-island]{width:100%;max-width:680px;min-height:310px}
+@media(min-width:880px){
+ #story>.reflection{display:none} #story .specimen p{text-wrap:balance;max-width:23em} #story .chapter p{text-wrap:pretty} #story .chapter{grid-area:1/1} .specimen{grid-area:1/2;min-width:0}
+ #story .inspect{height:min(49svh,37vw)}
+ #story,#spirit,.bench{grid-template-columns:43% 49%;gap:8%}
+ #story,#spirit{min-height:95svh}
+ #spirit .chapter{grid-area:1/2}#spirit .costumes{grid-area:1/1}
+ .chapter h2{font-size:clamp(56px,6vw,112px)}
+ .chapter p,.benchintro p{font-size:clamp(17px,1.26vw,22px)}
+ .specimen p,.ipbar p{font-size:16px}
+ #lab{padding-top:max(190px,18svh)}
+ .bench{min-height:58svh}dialog{padding:12vh 65px}
+}
+@media(max-width:350px){#lab{padding-inline:5vw}.row{gap:9px}.ipbar p{font-size:13px}}
+
+
+.chapter h2{line-height:1.44;padding-block:.05em}
+#spirit{transform:translateZ(0)}
+#motionnote{font-size:14px;color:var(--s)}
+#motionnote:empty{display:none}
+
+#seek{height:44px;margin:0;accent-color:var(--s);width:100%}
+#quick{position:fixed;z-index:12;right:max(env(safe-area-inset-right),10px);top:max(env(safe-area-inset-top),10px);display:flex;gap:5px}
+#quick svg{width:23px}
+#quick button{width:44px;height:44px;border:1px solid #d8b98caa;background:#0b2421f2;border-radius:50%;color:var(--iv)}
+#soundFloat[aria-pressed=true] .mute,#soundFloat[aria-pressed=false] .on{display:none}
+
+
+
+
+@media(max-width:550px){
+  #story{padding-block:62px 42px;gap:17px}
+  #story .chapter h2{margin:12px 0}
+  #story .chapter p{line-height:1.85}
+  #story .chapter button{margin-top:10px}
+  .inspect{height:min(72vw,39svh)}
+  .chooser{margin-top:14px}
+}
+@media(min-width:551px) and (max-width:879px){#story{gap:26px;padding-top:66px}.inspect{height:min(68vw,38svh)}}
+@media(hover:none){.arrows button:hover,.ipbar button:hover{background:transparent;color:inherit}.arrows button:active,.ipbar button:active{background:var(--iv);color:var(--ink)}}
+dialog{overscroll-behavior:contain}
+

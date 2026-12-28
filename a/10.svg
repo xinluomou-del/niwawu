@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" width="680" height="360" viewBox="0 0 680 360" overflow="hidden">
+<title>泥哇呜 · A10 贺兰山地域纹 / v001</title>
+<desc>NI WA WU / Editable repeat 680 × 360. Edit the master group. Keep the canvas dimensions.</desc>
+<defs>
+<linearGradient id="mtnRidge" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#974623"/><stop offset="0.5" stop-color="#964420"/><stop offset="1" stop-color="#9C4821"/></linearGradient>
+<linearGradient id="mtnCloud" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#AF5525"/><stop offset="0.5" stop-color="#AB5324"/><stop offset="1" stop-color="#B55B26"/></linearGradient>
+<linearGradient id="mtnField" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#CA7A2E"/><stop offset="0.5" stop-color="#C6742B"/><stop offset="1" stop-color="#C97A2C"/></linearGradient>
+<linearGradient id="mtnRed" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#AF5024"/><stop offset="0.5" stop-color="#B44F25"/><stop offset="1" stop-color="#B14C22"/></linearGradient>
+<linearGradient id="mtnWave" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#AD5024"/><stop offset="0.5" stop-color="#B35A26"/><stop offset="1" stop-color="#B25424"/></linearGradient>
+<linearGradient id="mtnEcho" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#AF642A"/><stop offset="1" stop-color="#B66D2D"/></linearGradient>
+<linearGradient id="mtnSun" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D88D36"/><stop offset="0.5" stop-color="#D48A34"/><stop offset="1" stop-color="#D88D35"/></linearGradient>
+<clipPath id="page"><rect x="0" y="0" width="680" height="360"/></clipPath>
+</defs>
+<rect id="ground" x="0" y="0" width="680" height="360" fill="#FDF2E4"/>
+<g id="art" clip-path="url(#page)">
+<g id="master" inkscape:label="贺兰山地域纹 · 编辑母题">
+<g id="mtnSky">
+  <path id="mtnCloudForm" fill="url(#mtnCloud)" d="
+    M 103.5 50 H 295.5 a 7.5 7.5 0 0 1 0 15 H 197 a 8.75 8.75 0 0 0 0 17.5
+    H 237 a 22.5 22.5 0 0 1 0 45 H 147.5 a 7.5 7.5 0 0 1 0 -15 H 237
+    a 7.5 7.5 0 0 0 0 -15 H 34.5 a 7.5 7.5 0 0 1 0 -15 H 161.5
+    a 8.75 8.75 0 0 0 0 -17.5 H 103.5 a 7.5 7.5 0 0 1 0 -15 Z"/>
+  <path id="mtnSoundArcs" fill="none" stroke="url(#mtnEcho)" stroke-width="7" stroke-linecap="round" d="
+    M 403 92.5 C 418 46 468 17 514 33
+    M 426 107.5 C 436 73 470 49 506.5 56.5
+    M 448.5 122.5 C 455 98.5 477 78 502 80.5"/>
+  <circle id="mtnSolarDisc" cx="586" cy="102" r="58" fill="url(#mtnSun)"/>
+</g>
+<path id="mtnSummits" fill="url(#mtnRidge)" fill-rule="evenodd" d="
+  M -97 212
+  C -84 207 -2 162 24 152
+  C 34 148 38 148 48 153
+  C 75 166 117 191 146.5 207.5
+  L 215.5 165
+  Q 221 161.5 226.5 165
+  L 247 176.5 232 189 221.5 184.5 171 223.5 207 209 198 223
+  C 236 188 308 129 346 106
+  Q 354.5 100.5 362.5 105
+  C 391 121 445 162 476.5 185
+  L 500 171.5 Q 506.5 167 512.5 171
+  C 540 187 570 207 583 212
+  L 590 221 V 266 L 579.5 276
+  C 511 248 448 215 373 215
+  C 299 215 229 245 177.5 268.5
+  C 122 251 85 242 44 242
+  C -7 242 -56 260 -100.5 276
+  L -106 266 V 221 Z
+  M -56 223 C -23 203 18 176 31 171.5
+  Q 36 169 42 171 C 61 178 104 207 130 224.5
+  C 99 213 73 204 53 198.5 Q 51 198 49 199.5 L 29 212
+  Q 32 202 25.5 194 Z
+  M 293.5 175.5 L 353 129.5 362 145
+  C 352 161 358 164 376.5 204.5
+  Q 356 194.5 342.5 181.5
+  Q 328 201 302 219.5 Q 319 194 335.5 156.5 Z
+  M 389 152.5 Q 432 180 463.5 210.5 L 416 182.5 Z"/>
+<g id="mtnFoothills">
+  <path id="mtnGoldSlope" fill="url(#mtnField)" d="
+    M 212 270.5
+    C 260 252 315 230 373 230
+    C 443 230 509 262 559 283.5
+    C 507 303 456 324 428 332
+    C 407 335 383 330 358 316
+    C 311 290 273 268 212 270.5 Z"/>
+  <path id="mtnRedSlope" fill="url(#mtnRed)" d="
+    M 458.5 338.5
+    C 525 314.5 639 257.5 723 257.5
+    C 760 257.5 799 265 837 278
+    C 784 291 760 332 681 349
+    C 660 353 631 342 605 337
+    C 554 327 524 329 458.5 338.5 Z"/>
+  <path id="mtnOuterWave" fill="url(#mtnWave)" d="
+    M 41 352.5
+    C 102 329 137 285 225.5 285
+    C 304 285 341 334 394.5 345.5
+    Q 371 351.5 348 351.5
+    C 310 334 284 305 225.5 305
+    C 176 305 152 325 105 352.5 Z"/>
+  <path id="mtnInnerWave" fill="#B45D27" d="
+    M 136 352.5 C 168 331 192 320 225 320
+    C 260 320 288 333 322 352.5 H 293
+    C 271 340 247 334.5 225 334.5
+    C 203 334.5 184 340.5 165 352.5 Z"/>
+</g>
+</g>
+<g id="wrap" inkscape:label="跨界副本 · 随母题联动">
+<use xlink:href="#master" x="-680" y="-360"/>
+<use xlink:href="#master" x="-680" y="0"/>
+<use xlink:href="#master" x="-680" y="360"/>
+<use xlink:href="#master" x="0" y="-360"/>
+<use xlink:href="#master" x="0" y="360"/>
+<use xlink:href="#master" x="680" y="-360"/>
+<use xlink:href="#master" x="680" y="0"/>
+<use xlink:href="#master" x="680" y="360"/>
+</g></g></svg>
