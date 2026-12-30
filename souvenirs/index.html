@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#103832">
+<title>山月随行 · 数字文创馆 | 泥哇呜</title><link rel="icon" href="../a/seal.svg">
+<style>
+*{box-sizing:border-box}body{--c:#123c35;--f:#f6eddb;--g:#e9c48c;--r:#903a23;--ser:"Noto Serif SC","Songti SC",SimSun,serif;margin:0;background:var(--f);color:var(--c);font-family:system-ui,"Microsoft YaHei",sans-serif;line-height:1.75}
+button,select,a{color:inherit;font:inherit;letter-spacing:inherit;cursor:pointer;touch-action:manipulation}a{text-decoration:none}button{background:transparent;border:0;padding:0;min-height:44px}a,button{-webkit-tap-highlight-color:transparent}button:focus-visible,a:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #e68236;outline-offset:4px}
+[hidden]{display:none!important}h1,h2,h3,p,figure{margin:0}h1,h2,h3{font-family:var(--ser);line-height:1.3;letter-spacing:.055em}h2{font-size:clamp(30px,4.3vw,66px)}a:hover{color:#d49751}
+header,.bar,.pair,.opt,.row,footer,nav,.swatches{display:flex;align-items:center}header,footer,.pair,.row,nav{justify-content:space-between}
+#top{color:var(--f);background:#103832;position:relative;isolation:isolate;overflow:hidden}
+#top:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,#092b2755,#123c35b8 32%,#102f2bef 63%,#102f2b),url(../a/s/ridge.webp) center bottom/100% auto no-repeat}
+.frame,header,.work,nav,footer{width:min(88%,1280px);margin:auto}
+header{height:max(82px,calc(env(safe-area-inset-top) + 64px));gap:15px;padding-top:env(safe-area-inset-top);border-bottom:1px solid #ebca8d4d}
+header a{font-size:15px;min-height:44px;display:flex;align-items:center;letter-spacing:.08em}header div{display:flex;align-items:center;gap:clamp(16px,3vw,52px)}
+header img{width:115px;vertical-align:middle}
+nav{gap:8px;max-width:870px;margin-top:20px}
+nav button{font:500 clamp(15px,1.22vw,20px)/1.6 var(--ser);border-bottom:1px solid transparent;letter-spacing:.1em;color:#e3d7b9;flex-grow:1;min-height:48px}
+nav button[aria-pressed=true]{color:#ffcf85;border-color:#eac486}
+.work{display:grid;grid-template-columns:43% 57%;align-items:center;padding:4.4% 0 6%;min-height:min(730px,80vh)}
+.copy{padding-left:4%;max-width:460px}.index,.eyebrow{color:var(--g);font:500 14px/1.6 Georgia,"Microsoft YaHei",serif;letter-spacing:.16em}
+h1{font-size:clamp(56px,6.6vw,110px);font-weight:600;letter-spacing:.11em;line-height:1.29;margin:18px 0}
+#sub{font-size:20px;color:var(--g);letter-spacing:.18em}#desc{color:#e9ddc9;font-size:16px;margin:18px 0 24px;line-height:2;max-width:25em}
+.opt{flex-wrap:wrap;gap:8px}.opt button{border:1px solid #d9b98780;min-width:70px;color:inherit;padding:0 13px;letter-spacing:.03em}
+.opt button[aria-pressed=true],.opt button:hover{background:var(--g);color:#1e382c}
+.bar{gap:24px;margin-top:18px;color:#f6d59e;font-size:15px}.bar>*{display:flex;align-items:center;min-height:44px;border-bottom:1px solid #e8c89177}
+.stage{min-width:0;position:relative;isolation:isolate;display:flex;align-items:center;justify-content:center;perspective:1300px;height:clamp(436px,43vw,642px)}
+.stage[data-tone="0"]:before,.stage[data-tone="0"]:after{content:"";width:min(39vw,596px);aspect-ratio:1;border-radius:50%;border:1px solid #cdad715c;position:absolute;z-index:-1;pointer-events:none}
+.stage[data-tone="0"]:after{width:min(41vw,623px);border:1px dashed #cdad714f}
+.stage .art{pointer-events:none;user-select:none;position:absolute;object-fit:contain;max-width:100%;max-height:100%;-webkit-user-drag:none}
+#dial{cursor:grab;touch-action:none;width:min(33vw,491px);aspect-ratio:1;position:relative;border-radius:50%;box-shadow:0 2px 0 2px #d9a153,0 7px 0 #895125,0 17px 24px #0d210f80;min-height:0;padding:0}
+#dial:active{cursor:grabbing}#spin,.cover{height:100%;width:100%;inset:0}
+#spin{transition:transform .75s cubic-bezier(.22,.73,.18,1)}
+.cover{filter:drop-shadow(0 3px 3px #44230e80)}.cap{width:30.769%;top:42%;left:34.615%}
+.shelf{position:absolute;bottom:0;letter-spacing:.1em;font-size:14px;color:var(--f);text-shadow:0 1px 3px #103832}
+#book{position:relative;height:80%;max-width:91%;aspect-ratio:108/152;box-shadow:0 5px 0 #d6c7a3,0 8px 0 #8f3925,0 20px 28px #061813ad;padding:0}
+.leaf{inset:0;width:100%;height:100%;object-fit:cover;transition:transform .65s ease;transform-origin:left center;backface-visibility:hidden}
+.raised{transform:rotateY(-95deg)}
+.single{position:absolute;max-width:90%;height:90%;object-fit:contain;filter:drop-shadow(0 7px 9px #26170748)}
+.still{width:100%;height:100%;object-fit:contain}
+#photos{padding:44px 0 0}.pair{gap:18px;flex-wrap:wrap;padding-bottom:20px}.pair h2{font-size:clamp(24px,3vw,36px)}#status{font-size:14px;color:#75462f}
+#gallery{display:grid;grid-template-columns:repeat(2,1fr);gap:1.3vw}
+#gallery a:only-child{grid-column:1/-1}#gallery img{display:block;width:100%;aspect-ratio:1.34;object-fit:contain;background:#eadac2}#gallery a:only-child img{aspect-ratio:auto}
+#collect{margin-top:clamp(40px,6vw,97px);border-top:1px solid #b58c5088;padding:5vw 0}
+.eyebrow{color:var(--r);font-size:14px;margin-bottom:.84em}.row{gap:26px;align-items:end}.row p{max-width:34em}
+.desk{display:grid;grid-template-columns:52% 41%;align-items:center;justify-content:space-between;margin-top:34px;background:#ebddc6}
+.print{height:clamp(420px,44vw,615px);display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;isolation:isolate}
+.print:after{content:"";position:absolute;inset:0;background:url(../a/10.svg) center 82%/auto 68% repeat-x;opacity:.13;z-index:-1}
+#turn{height:83%;width:90%;min-width:0;min-height:42px;position:relative;display:grid;place-items:center}
+#turn img{position:absolute;height:100%;width:100%;object-fit:contain;filter:drop-shadow(5px 14px 9px #6027112e)}
+#turn:disabled{cursor:default}
+.detail{padding:32px 12% 32px 0;min-width:0}
+#category{font-family:var(--ser);font-size:clamp(19px,1.85vw,30px);background:none;border:none;border-bottom:1px solid var(--c);width:100%;border-radius:0;color:var(--c);min-height:50px;padding:6px 0;font-weight:700}
+#item{font-size:clamp(20px,2.34vw,35px);margin:1em 0 10px}.detail p{line-height:1.8;color:#643724;font-size:16px}
+.swatches{margin-top:26px;gap:10px}.swatches button{width:48px;height:48px;border:1px solid #90744480;font-size:23px;border-radius:50%}
+#pos{font-family:Georgia,serif;font-variant-numeric:tabular-nums;margin-inline:6px}
+#flip{background:var(--c);border-radius:0;padding:1px 16px;font-size:15px;min-height:48px;flex-grow:1;width:auto;color:var(--f);white-space:nowrap}
+#shoot{margin-top:30px}#shoot img{width:100%;aspect-ratio:1.395;object-fit:cover;display:block}#shoot .row{align-items:center;margin-top:9px}
+#shoot button{padding:4px 18px 4px 0;border-bottom:2px solid transparent;color:#674734}
+#shoot button[aria-pressed=true]{border-color:#913e25;color:var(--r);font-weight:650}
+#hands{background:#7e361f;color:var(--f);padding:6vw 0}#hands .eyebrow{color:#ffd59c}#hands .frame{display:grid;grid-template-columns:40% 51%;justify-content:space-between;gap:5%}
+#hands .intro{max-width:25em;margin:25px 0;line-height:2}
+details{border-top:1px solid #edcf9c70;padding:9px 0}summary{cursor:pointer;font:600 22px/2.5 var(--ser);list-style:none;position:relative}
+summary::-webkit-details-marker{display:none}summary:after{content:'＋';position:absolute;right:4px;color:#f5d489}details[open] summary:after{content:'−'}
+details p{padding:0 1em 20px 0;line-height:2;color:#fff1d6}summary em{font:italic 16px Georgia;color:#fbd495;margin-right:1.2em}
+.refs{display:flex;flex-wrap:wrap;column-gap:12px;color:#ffdda7;padding-top:21px;font-size:14px}.refs a{display:inline-block;line-height:2.3;text-decoration:underline;text-underline-offset:4px}
+footer{padding:32px 0 max(32px,env(safe-area-inset-bottom));gap:14px;font-size:14px}footer a{white-space:nowrap}
+@media(max-width:860px){
+header,.frame,.work,nav,footer{width:90%}header{height:max(65px,calc(58px + env(safe-area-inset-top)));gap:10px}header a{font-size:14px;letter-spacing:0}header img{width:87px}header div{gap:16px}
+nav{margin-top:6px;gap:0}nav button{font-size:15px;letter-spacing:.02em}
+.work{display:flex;flex-direction:column;min-height:auto;padding:3vw 0 40px}.copy{display:contents}
+.stage{order:1;height:clamp(260px,85vw,430px);width:100%;margin-bottom:18px}#dial{width:min(68vw,332px)}.stage[data-tone="0"]:before{width:min(75vw,365px)}.stage[data-tone="0"]:after{width:min(79vw,385px)}
+#num{order:2;font-size:12px}h1{order:3;font-size:clamp(38px,10.6vw,60px);margin:5px 0}#sub{order:4;font-size:17px;letter-spacing:.15em}#desc{order:5;margin:11px 0 15px;font-size:15px;line-height:1.78;max-width:29em;text-align:center}.opt{order:6;gap:6px;justify-content:center}.opt button{min-width:62px;font-size:15px;padding:0 11px}.bar{order:7;margin-top:9px}.shelf{font-size:13px;bottom:-1px}
+#gallery{grid-template-columns:1fr;gap:14px}.row{display:block}.row p{margin-top:15px}
+.desk{display:flex;flex-direction:column;margin-top:20px;gap:4px}.print{width:100%;height:min(86vw,440px)}.detail{padding:0 6% 24px;width:100%}#item{margin:12px 0 4px;font-size:22px}.detail p{font-size:15px}.swatches{margin-top:19px;gap:6px}.swatches button{width:44px;height:44px;font-size:19px}#flip{font-size:14px;padding:0 9px;min-height:44px}
+#shoot .row{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between}#shoot button{padding:0;font-size:14px}
+#collect{padding:35px 0 45px}#hands{padding:46px 0 41px}#hands .frame{display:block}#hands .intro{margin:17px 0 27px}#photos{padding-top:36px}#status{font-size:13px}.pair{gap:8px}footer{flex-wrap:wrap}
+}
+@media(max-width:370px){header img{width:74px}header div{gap:11px}nav button{font-size:14px}.opt button{min-width:57px;font-size:14px}.shelf{font-size:12px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important}}
+</style></head>
+<body><main>
+<section id="top">
+<header><a href="../" aria-label="返回山月体验馆"><img src="../a/brand.svg" alt="泥哇呜"></a><div><a href="#collect">随行小物</a><a href="#hands">从泥到声</a><a href="../">回主馆 ↗</a></div></header>
+<nav aria-label="数字文创馆"><button>转山月</button><button>四孔见山</button><button>山河入袋</button><button>拾音</button><button>全系列</button></nav>
+<div class="work"><div class="copy"><div class="index" id="num"></div><h1></h1><div id="sub"></div><p id="desc"></p>
+<div class="opt" id="opts" aria-label="图案与视角"></div>
+<div class="bar"><button id="mode"></button><a href="#photos">材质细节 ↓</a></div></div>
+<div class="stage"></div></div></section>
+<section class="frame" id="photos"><div class="pair"><h2>山月随行 · 数字文创馆</h2><span id="status" aria-live="polite"></span></div><div id="gallery"></div></section>
+<section class="frame" id="collect">
+<div class="row"><div><div class="eyebrow">02　/　THE COLLECTION</div><h2>带走一片山月</h2></div><p>一张票记住来时的路，一枚书签留住今天读到的地方。<br>选一件随行小物，看看哇宝和器物在纸上怎样相遇。</p></div>
+<div class="desk">
+ <div class="print"><button id="turn" aria-label="翻看另一面"><img alt="" id="piece"></button></div>
+ <div class="detail">
+ <label for="category" class="eyebrow">选一件小物　/　13 类</label>
+ <select id="category"></select>
+ <div role="status"><h3 id="item"></h3><p id="about"></p></div>
+ <div class="swatches"><button id="last" aria-label="上一款">←</button><span id="pos"></span><button id="nextItem" aria-label="下一款">→</button><button id="flip">翻看背面</button></div>
+ </div>
+</div>
+<figure id="shoot"><img loading="lazy" alt="纸品与小物组合展示" src="img/folio0.webp" id="scene"><div class="row"><button aria-pressed="true">一张入山月</button><button>四象与三器</button><button>哇宝随身小物</button></div></figure>
+</section>
+<section id="hands">
+<div class="frame"><div><div class="eyebrow">03　/　MAKING NI WA WU</div><h2>从泥到声</h2>
+<p class="intro">在宁夏，一团泥也能成为吹奏乐器。国家级非遗项目“回族民间器乐”（Ⅱ-63）的档案里记有“哇呜”。这里循着杨达吾德讲述的做法，看看一件泥哇呜怎样有了声音。</p></div>
+<div>
+<details open><summary><em>01</em>选一抔土</summary><p>制作者偏爱黄河岸边细腻的黄胶泥。土里少些杂质，手下的泥才容易成形。</p></details>
+<details><summary><em>02</em>揉出器形</summary><p>把选好的土粉碎，加水和成泥，静置后再揉捏。传承记录中有扁豆形和牛头形。双角只是其中一种造型。</p></details>
+<details><summary><em>03</em>修出发音口</summary><p>调音刀在发音口修出一道薄如刃口的斜面。试吹时要仔细听，手里多去掉一点泥，发音就可能变了。</p></details>
+<details><summary><em>04</em>阴干、烧制与校音</summary><p>从阴干到烧制，制作者会在不同阶段试吹校音。器形、孔数可以变化。你在哇宝腹部看到的四个圆点，是设计中保留的一组识别特征。</p></details>
+<div class="refs"><a href="https://www.ihchina.cn/project_details/12588/">中国非遗网 · 项目档案</a><a href="https://www.ihchina.cn/ccr_detail/993/">传承记录</a><a href="https://country.cnr.cn/xczt/xczsydyl/jzsj/20150924/t20150924_519964262.shtml">央广网 · 制作口述</a><a href="https://epaper.neamco.com/gmrb/html/2022-09/04/nw.D110000gmrb_20220904_5-01.htm">光明日报 · 泥哇呜</a></div>
+</div></div></section>
+</main><footer><span>泥哇呜　/　宁夏非遗文创<br>图中为设计图和三维效果图。</span><a href="#top">回到馆首 ↑</a><a href="../">山月主馆 ↗</a></footer>
+<div id="fail" hidden role="status" style="position:fixed;bottom:14px;left:6vw;background:#fff3de;color:#763422;padding:12px 18px;box-shadow:0 4px 18px #0003">图片还没载入。<button onclick="again()">重新载入</button>　<button onclick="this.parentElement.hidden=true">关闭</button></div>
+<script>
+
+const art={"01A": "img/01A.webp", "01B": "img/01B.webp", "01C": "img/01C.webp", "01D": "img/01D.webp", "02A": "img/02A.webp", "02B": "img/02B.webp", "02C": "img/02C.webp", "02D": "img/02D.webp", "03A": "img/03A.webp", "03B": "img/03B.webp", "04A": "img/04A.webp", "04B": "img/04B.webp", "04C": "img/04C.webp", "04D": "img/04D.webp", "04E": "img/04E.webp"};
+const gallery={"a": "img/render0.webp", "b": "img/render1.webp", "c": "img/render2.webp", "d": "img/render3.webp", "e": "img/render4.webp", "f": "img/render5.webp", "g": "img/render6.webp", "z": "img/render7.webp"};
+const n=['泥土','山野','暖阳','音律'];
+const content=[
+ ['转山月','四景冰箱贴','直径约 105 mm','从月窗里看见哇宝。拨动外圈，每转四分之一圈，换一位伙伴。双角轴帽和贺兰山留在原处。',n,['a','b'],'翻到背面'],
+ ['四孔见山','透景手账','108 × 152 mm','合上封面，四个孔里各藏着一幅小景。掀开封面，泥纹、山形、日轮和音柱便有了名字。试着在内页画下今天听到的声音。',['封面','扉页','内页','封底'],['c','d'],'掀开封面'],
+ ['山河入袋','双面帆布袋','袋身 340 × 370 mm','一面是双角、月色和贺兰山。一面是泥土、山野、暖阳、音律。两面在袋底的牛角连续纹处相接。',['正反面','正面图案','背面图案'],['e'],'切换图案'],
+ ['拾音','金属流苏书签','签身 30 × 108 mm','每枚书签都留着四个小孔。把一页纸垫在下面，纸色便成为图案的一部分。沿着流苏找到上次停下的地方。',n,['f','g'],'翻到背面'],
+ ['山月随行','系列全览','4 类 · 7 件','一扇转动的月窗，一本藏着四景的手账，一只两面有故事的布袋，四枚留下阅读记号的书签。',[],['z'],'']
+];
+let page=0,choice=0,flip=false,turn=0,down=null;
+const $=sel=>document.querySelector(sel), all=sel=>[...document.querySelectorAll(sel)];
+const stage=$('.stage');const btns=all('nav button');
+function img(key,cn,alt,id=''){return '<img draggable="false" class="'+cn+'" '+(id?'id="'+id+'"':'')+' alt="'+alt+'" src="'+(art[key]||gallery[key])+'">'}
+function dial(){
+ stage.innerHTML='<button id="dial" aria-label="转动轮芯换景，也可按方向键">'+img('01B','art','轮芯','spin')+img('01A','art cover','月窗')+img('01D','art cap','双角轴帽')+'</button><div class="shelf" aria-live="polite"></div>';
+ let d=$('#dial'),r=$('#spin');
+ const phi=e=>{let b=d.getBoundingClientRect();return Math.atan2(e.clientY-b.y-b.height/2,e.clientX-b.x-b.width/2)*180/Math.PI};
+ d.onpointerdown=e=>{if(e.button!==0||!e.isPrimary||down)return;d.setPointerCapture(e.pointerId);down={id:e.pointerId,a:phi(e),deg:0,x:e.clientX,y:e.clientY};r.style.transition='none'};
+ d.onpointermove=e=>{if(!down||e.pointerId!==down.id)return;let a=phi(e);down.deg+=(a-down.a+540)%360-180;down.a=a;r.style.transform='rotate('+(-turn*90+down.deg)+'deg)'};
+ const end=e=>{if(!down||down.id!==e.pointerId)return;const tap=Math.hypot(e.clientX-down.x,e.clientY-down.y)<6;r.style.transition='';let jump=tap?1:-Math.round(down.deg/90);
+ if(!tap&&!jump&&Math.abs(down.deg)>17)jump=down.deg<0?1:-1;
+ if(e.type==='pointercancel')jump=0;down=null;step(jump)};
+ d.onpointerup=end;d.onpointercancel=end;d.onlostpointercapture=()=>{if(down){r.style.transition='';down=null;show()}};
+ d.onclick=e=>{if(!e.detail||!window.PointerEvent)step(1)};
+ d.onkeydown=e=>{if(['ArrowRight','ArrowLeft'].includes(e.key)){e.preventDefault();step(e.key==='ArrowRight'?1:-1)}};
+}
+function step(j){turn+=j;choice=((turn%4)+4)%4;show()}
+function show(){
+ const info=content[page];const opt=info[4];
+ const status=info[0]+'　/　'+(flip?'背面':(opt[choice]||'同台展示'))+'　·　三维渲染';
+ $('#status').textContent=status;all('#opts button').forEach((b,i)=>b.setAttribute('aria-pressed',String(!flip&&choice===i)));
+ $('#mode').hidden=!info[6];$('#mode').textContent=(flip?'回到正面':page===1&&choice!==0?'合上封面':info[6])+'　↻';
+ if(page===0){
+  if(flip)stage.innerHTML=img('01C','single','磁贴背面');
+  else{if(!$('#dial'))dial();$('#spin').style.transform='rotate('+(-turn*90)+'deg)';$('.shelf').textContent='0'+(choice+1)+'　'+n[choice]+'  ·  拖动或轻点外圈';}
+ }else if(page===1){
+  if(!$('#book')){stage.innerHTML='<button id="book" aria-label="翻开或合上手账">'+img('02B','art leaf','透景扉页','under')+img('02A','art leaf','四孔封面','lid')+'</button>';$('#book').onclick=()=>choose(choice===0?1:0)}
+  $('#under').src=art[['02B','02B','02C','02D'][choice]];$('#under').alt=['透景扉页','透景扉页','内页','封底'][choice];
+  $('#lid').classList.toggle('raised',choice!==0);
+ }else if(page===2){stage.innerHTML=choice===0?img('e','still','帆布袋正反面'):img(choice===1?'03A':'03B','single',opt[choice])}
+ else if(page===3){stage.innerHTML=img('04'+(flip?'E':'ABCD'[choice]),'single','书签 '+(flip?'背面':opt[choice]))}
+ else stage.innerHTML=img('z','still','山月随行全系列');
+}
+function choose(i){
+ flip=false;
+ if(page===0){let j=(i-choice+4)%4;step(j===3?-1:j)}else{choice=i;show()}
+}
+$('#mode').onclick=()=>{if(page===0||page===3){flip=!flip;show()}else choose(page===1?choice===0?1:0:choice===1?2:1)};
+function openProduct(i){
+ if(window.imgIO)window.imgIO.disconnect();
+ page=i;choice=0;flip=false;down=null;turn=0;stage.innerHTML='';stage.dataset.tone=i;let [title,t,sz,desc,opts,g]=content[i];
+ btns.forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)));$('#num').textContent='山月随行　/　'+(i<4?'0'+(i+1)+'　/　':'')+sz;
+ $('h1').textContent=title;$('#sub').textContent=t;$('#desc').textContent=desc;
+ $('#opts').innerHTML='';opts.forEach((e,j)=>{let b=document.createElement('button');b.textContent=e;b.onclick=()=>choose(j);$('#opts').append(b)});
+ $('#gallery').innerHTML=g.map((key,j)=>'<a href="'+gallery[key]+'"><img loading="lazy" data-src="'+gallery[key]+'" alt="'+title+' · 细节 '+(j+1)+'"></a>').join('');
+ for (let tag of all('#gallery img'))deferImage(tag);
+ show()
+}
+function deferImage(img){
+ if(!('IntersectionObserver' in window)){img.src=img.dataset.src;return}
+ if(!window.imgIO)window.imgIO=new IntersectionObserver((v,io)=>{for(let x of v)if(x.isIntersecting&&x.target.isConnected){x.target.src=x.target.dataset.src;io.unobserve(x.target)}},{rootMargin:'100px'});window.imgIO.observe(img)
+}
+window.addEventListener('error',e=>{if(e.target.tagName==='IMG')document.getElementById('fail').hidden=false},true);
+btns.forEach((b,i)=>b.onclick=()=>openProduct(i));openProduct(0)
+
+const objects={"1": [["山门立牌_泥土", "img/P01-01A.webp"], ["山门立牌_山野", "img/P01-02A.webp"], ["山门立牌_暖阳", "img/P01-03A.webp"], ["山门立牌_音律", "img/P01-04A.webp"]], "2": [["圆章_泥土", "img/P02-01A.webp"], ["圆章_山野", "img/P02-02A.webp"], ["圆章_暖阳", "img/P02-03A.webp"], ["圆章_音律", "img/P02-04A.webp"]], "3": [["月签_泥土", "img/P03-01A.webp"], ["月签_山野", "img/P03-02A.webp"], ["月签_暖阳", "img/P03-03A.webp"], ["月签_音律", "img/P03-04A.webp"]], "4": [["山月小景_泥土", "img/P04-01A.webp"], ["山月小景_山野", "img/P04-02A.webp"], ["山月小景_暖阳", "img/P04-03A.webp"], ["山月小景_音律", "img/P04-04A.webp"]], "5": [["借景_泥土", "img/P05-01A.webp"], ["借景_山野", "img/P05-02A.webp"], ["借景_暖阳", "img/P05-03A.webp"], ["借景_音律", "img/P05-04A.webp"]], "6": [["山月", "img/P06-01A.webp"]], "8": [["泥土之声", "img/P08-01A.webp", "img/P08-01B.webp"], ["以泥为形", "img/P08-02A.webp", "img/P08-02B.webp"], ["以声为魂", "img/P08-03A.webp", "img/P08-03B.webp"], ["以地为根", "img/P08-04A.webp", "img/P08-04B.webp"]], "9": [["哇宝表情与四季_24枚", "img/P09-01A.webp"]], "10": [["拾音_泥土", "img/P10-01A.webp", "img/P10-01B.webp"], ["拾音_山野", "img/P10-02A.webp", "img/P10-02B.webp"], ["拾音_暖阳", "img/P10-03A.webp", "img/P10-03B.webp"], ["拾音_音律", "img/P10-04A.webp", "img/P10-04B.webp"]], "11": [["入山月_泥土票", "img/P11-01A.webp", "img/P11-01B.webp"], ["入山月_山野票", "img/P11-02A.webp", "img/P11-02B.webp"], ["入山月_暖阳票", "img/P11-03A.webp", "img/P11-03B.webp"], ["入山月_音律票", "img/P11-04A.webp", "img/P11-04B.webp"]], "12": [["哇宝_泥土", "img/P12-01A.webp", "img/P12-01B.webp"], ["哇宝_山野", "img/P12-02A.webp", "img/P12-02B.webp"], ["哇宝_暖阳", "img/P12-03A.webp", "img/P12-03B.webp"], ["哇宝_音律", "img/P12-04A.webp", "img/P12-04B.webp"], ["特别卡_四象同游", "img/P12-05A.webp", "img/P12-05B.webp"]], "13": [["双角尖底观察", "img/P13-01A.webp", "img/P13-01B.webp"], ["鱼形观察", "img/P13-02A.webp", "img/P13-02B.webp"], ["六圈粗陶观察", "img/P13-03A.webp", "img/P13-03B.webp"]], "20": [["记一笔_泥土", "img/P20-01A.webp"], ["记一笔_山野", "img/P20-02A.webp"], ["记一笔_暖阳", "img/P20-03A.webp"], ["记一笔_音律", "img/P20-04A.webp"]]};
+const catalog=[
+ [11,'纪念门票','四张票根共用一个入口。翻面可看馆内的参观顺序。'],
+ [12,'哇宝收藏卡','试着翻到背面，找一找每位哇宝独有的印记。'],
+ [13,'器物知识卡','先看器形，再翻到背面找答案。图示为本展的三维造型研究。'],
+ [8,'明信片','四张海报缩成一页远方来信。翻到背面，留一段话给宁夏。'],
+ [10,'纸书签','背面藏着一句小诗。翻一翻，看看哪句话想留在书里。'],
+ [9,'哇宝贴纸','四种形态，八种表情。挑一枚替你打个招呼。'],
+ [1,'亚克力立牌','一扇小小的拱门里，月光落在哇宝的双角上。'],
+ [2,'圆形徽章','圆框里留下四张笑脸。围巾和额角的小物件，是认出它们的线索。'],
+ [3,'钥匙扣','握在手里的小小月签。选一枚带上路。'],
+ [4,'冰箱贴','贺兰山落进横向的小窗，一眼看见哇宝和它的名字。'],
+ [5,'透光卡','把月亮的空白处留给眼前的风景。'],
+ [6,'鼠标垫','月盘衬着双角标志，贺兰山横过桌面。'],
+ [20,'便签','在哇宝身边，记下今天最想留下的一件事。']
+];
+const menu=$('#category');for(let [id,title] of catalog)menu.add(new Option(title,id));
+let place=0,back=false;
+function piece(delta=0,sw=false){
+ const [id,name,desc]=catalog[menu.selectedIndex],items=objects[id];
+ place=(place+delta+items.length)%items.length;back=sw?!back:false;
+ const [t,a,b]=items[place];let label=t.replace(/_/g,' · ').replace(' · 24枚','').replace(' · 观察','');
+ $('#piece').alt=label+(back?' 背面':' 正面');$('#piece').src=back?b:a;
+ $('#item').textContent=label;$('#about').textContent=desc;$('#pos').textContent='0'+(place+1)+' / 0'+items.length;
+ $('#turn').disabled=!b;$('#flip').hidden=!b;$('#flip').textContent=back?'回到正面':'翻看背面';
+ $('#last').hidden=$('#nextItem').hidden=items.length<=1;$('#pos').hidden=items.length<=1;
+}
+menu.onchange=()=>{place=0;piece()};
+$('#turn').onclick=$('#flip').onclick=()=>piece(0,true);
+$('#last').onclick=()=>piece(-1);$('#nextItem').onclick=()=>piece(1);
+all('#shoot button').forEach((b,i)=>b.onclick=()=>{all('#shoot button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));$('#scene').alt=b.textContent+'效果图';$('#scene').src='img/folio'+i+'.webp'});
+if(!window.IntersectionObserver)piece();else{ const lazy=new IntersectionObserver((en,obs)=>{if(en.some(e=>e.isIntersecting)){if(!$('#piece').getAttribute('src'))piece();obs.disconnect()}},{rootMargin:'140px'});lazy.observe($('#collect'));}
+function again(){for(const im of all('img'))if(!im.naturalWidth&&im.getAttribute('src'))im.src=im.getAttribute('src');$('#fail').hidden=true}
+</script></body></html>
