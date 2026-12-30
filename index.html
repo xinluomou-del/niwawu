@@ -1377,7 +1377,51 @@ html[data-exhibit] .plainAudio{display:none}
 #soundEntry .soundCenter{margin-block:clamp(18px,3.3vh,34px)}
 @media(max-width:600px){#soundEntry{padding-block:max(13px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-bottom))}.soundLinks a{font-size:14px}#soundEntry .soundFoot{font-size:12px}}
 @media(max-height:716px) and (max-width:600px){#soundEntry .soundSeal{width:74px;margin-bottom:12px}#soundEntry .soundCenter{margin-block:17px;gap:5px}#soundEntry h1{font-size:60px}#soundEntry .soundFoot{gap:2px}#soundEntry .soundCenter p{margin-bottom:8px}}
-</style><style>[data-mode=full] #gate .face{background-image:linear-gradient(90deg,#2b0d0a4f,transparent 76%,#fca35013),url(a/earth.webp)}</style><style>[data-mode=full] .world .peaks,[data-mode=full] .wa-s1 .wa-mist{background-image:url(a/ridge.webp)!important}</style></head>
+</style><style>[data-mode=full] #gate .face{background-image:linear-gradient(90deg,#2b0d0a4f,transparent 76%,#fca35013),url(a/earth.webp)}</style><style>[data-mode=full] .world .peaks,[data-mode=full] .wa-s1 .wa-mist{background-image:url(a/ridge.webp)!important}</style><style id="lite-gate">
+/* 泥音之门 • 轻量版，复用原始门扇和品牌 SVG */
+#gate.fast{z-index:245;--qt:2100ms;--diam:min(78vw,60vh,650px)}
+#gate.fast .leaf{animation:nww-leaves var(--qt) both}
+#gate.fast .west{--side:-102%}
+#gate.fast .east{--side:102%}
+#gate.fast .grit,#gate.fast .inlay,#gate.fast .seam-glow,#gate.fast .waves{display:none}
+#gate.fast .groove{opacity:.66}
+#gate.fast .ribbon{opacity:.25}
+#gate.fast .band16{opacity:.21}
+#gate.fast .axis{animation:nww-inlay var(--qt) both;--gold:#edbb77}
+#gate.fast .seal-back:before{mix-blend-mode:normal;opacity:.17}
+#gate.fast .signature{animation:nww-seal var(--qt) both}
+#gate.fast .signature #artwork{fill:#ffedc9;stroke:none}
+#gate.fast .ring{animation:nww-orbit var(--qt) both}
+#gate.fast .ring .bead{fill:#ffdc91}
+#gate.fast .joint{width:3px;animation:nww-seam var(--qt) both;box-shadow:0 0 12px #ffce71,0 0 28px 5px #f98e46ab}
+#gate.fast #skipGate{min-height:44px;bottom:calc(18px + env(safe-area-inset-bottom,0px));right:max(5vw,env(safe-area-inset-right,0px))}
+@keyframes nww-leaves {
+  0% {transform:translate3d(var(--side),0,0);animation-timing-function:cubic-bezier(.51,.04,.22,1)}
+  23%,74% {transform:translate3d(0,0,0);animation-timing-function:cubic-bezier(.55,.01,.16,1)}
+  100% {transform:translate3d(var(--side),0,0)}
+}
+@keyframes nww-inlay {
+  0%,16% {opacity:0;transform:scale(.84)}
+  33%,61% {opacity:1;transform:scale(1)}
+  75%,100% {opacity:0;transform:scale(.9)}
+}
+@keyframes nww-seal {
+  0%,23% {opacity:0;transform:scale(.92)}
+  39%,100% {opacity:1;transform:scale(1)}
+}
+@keyframes nww-orbit {
+  0%,22% {opacity:0;transform:rotate(-52deg);animation-timing-function:linear}
+  33% {opacity:1;transform:rotate(-20deg);animation-timing-function:cubic-bezier(.2,.36,.42,1)}
+  72%,100% {opacity:1;transform:rotate(65deg)}
+}
+@keyframes nww-seam {
+  0%,55% {opacity:0;transform:scaleY(.17)}
+  73% {opacity:1;transform:scaleY(1)}
+  79%,100% {opacity:0;transform:scaleY(1)}
+}
+
+</style>
+</head>
 <body>
 <input type="checkbox" id="insideHall" tabindex="-1" aria-hidden="true" autocomplete="off">
 <script>;
@@ -1848,7 +1892,8 @@ html[data-exhibit] .plainAudio{display:none}
     ++doorTicket;
     door.stop(0.064);
   }
-  async function startGate(preview = false) {
+  let shortCue;
+  async function startGate(preview = false, quick = false) {
     if (!allowed() || volume <= 0) return false;
     stopGate();
     const id = doorTicket, origin = performance.now();
@@ -1860,10 +1905,13 @@ html[data-exhibit] .plainAudio{display:none}
       return false;
     }
     try {
-      const b = await prepareDoor();
+      const b = quick
+        ? await (shortCue || (shortCue = decode(resource("audio/gate-lite.mp3")).catch(err => {shortCue = null; throw err;})))
+        : await prepareDoor();
       if (id !== doorTicket || !allowed() || !running()) return false;
       const offset = preview ? 0 : (performance.now() - origin) / 1e3;
       if (offset >= b.duration - 0.09) {
+        if (quick) return false;
         gateError = "开门声加载超时";
         emit();
         return false;
@@ -1872,7 +1920,7 @@ html[data-exhibit] .plainAudio{display:none}
       failure = "";
       return door.play(b, offset, 8e-3);
     } catch (e) {
-      if (id === doorTicket) {
+      if (!quick && id === doorTicket) {
         gateError = "开门声未载入";
         emit();
       }
@@ -2015,7 +2063,7 @@ html[data-exhibit] .plainAudio{display:none}
     listeners.add(fn);
     fn(snapshot());
     return () => listeners.delete(fn);
-  }, toggle, unlock, gate: () => startGate(false), preview: () => startGate(true), stopGate, click, setVolume, duck, music, recording: specimen, read: data, dispose });
+  }, toggle, unlock, gate: (quick = false) => startGate(false, quick), preview: () => startGate(true), stopGate, click, setVolume, duck, music, recording: specimen, read: data, dispose });
 })();
 </script>
 <div id="soundEntry" role="dialog" aria-modal="true" aria-labelledby="welcomeTitle">
@@ -2862,7 +2910,7 @@ html[data-exhibit] .plainAudio{display:none}
     for (const el of all(".groove path,.signature #artwork path")) el.setAttribute("pathLength", "1");
   }
   buildDoor();
-  const leafs = all(".leaf"), gate = $("#gate"), skipGate = $("#skipGate");
+  const gate = $("#gate"), skipGate = $("#skipGate");
   let live = null;
   const resources = { state: "pending", groups: Array(4).fill("pending"), failed: [] };
   const critical = window.nwwLite ? [[],[],[],[]] : [["a/front-9.webp"], ["a/ridge.webp", "a/brand.svg"], ["a/earth.webp", "a/horn-mask.svg", "a/hole-mask.svg", "a/wave-mask.svg"], ["a/tiny1.webp", "a/brand.svg"]];
@@ -2888,6 +2936,7 @@ html[data-exhibit] .plainAudio{display:none}
   $("#problem button").onclick = () => location.reload();
   $("#problem button:last-child").onclick = () => $("#problem").hidden = true;
   function fiveSeconds(swap, show) {
+    const leafs = all("#gate .leaf");
     const t = gsap.timeline({ paused: true });
     const sides = (i) => i ? 102 : -102;
     gsap.set(leafs, { x: 0, xPercent: sides, force3D: true });
@@ -2945,13 +2994,13 @@ html[data-exhibit] .plainAudio{display:none}
       return;
     }
     const el = $("#" + dest), simple = matchMedia("(prefers-reduced-motion:reduce)").matches;
-    if (simple || !window.gsap) {
-      (_a = window.NWaudio) == null ? void 0 : _a.gate();
+    const quick = (window.nwwLite && !window.nwwReplay) || !window.gsap;
+    if (simple) {
       move();
       if (!intro) el.focus({ preventScroll: true });
       return;
     }
-    let raf, deadline, started = performance.now(), done = false, swapped = false, tl, finalEl = el;
+    let raf, deadline, swapAt, endAt, cleanDoors, started = performance.now(), done = false, swapped = false, tl, finalEl = el;
     function once() {
       if (swapped) return;
       swapped = true;
@@ -2962,6 +3011,8 @@ html[data-exhibit] .plainAudio{display:none}
       if (done) return;
       done = true;
       clearTimeout(deadline);
+      clearTimeout(swapAt);
+      clearTimeout(endAt);
       cancelAnimationFrame(raf);
       try {
         once();
@@ -2976,9 +3027,11 @@ html[data-exhibit] .plainAudio{display:none}
       } finally {
         document.body.classList.remove("shut");
         gate.hidden = true;
+        gate.classList.remove("fast");
+        if (cleanDoors) gate.querySelector(".doors").replaceWith(cleanDoors);
         live = null;
         for (const n of inertNodes) n.inert = false;
-        if (cancel) (_a2 = window.NWaudio) == null ? void 0 : _a2.stopGate();
+        if (cancel || quick) (_a2 = window.NWaudio) == null ? void 0 : _a2.stopGate();
         if (!intro || cancel || document.activeElement === skipGate) finalEl.focus({ preventScroll: true });
         gate.dataset.finish = cancel ? "skip" : "end";
         gate.dataset.elapsed = Math.round(performance.now() - started);
@@ -2989,6 +3042,8 @@ html[data-exhibit] .plainAudio{display:none}
     }, get swapped() {
       return swapped;
     } };
+    gate.dataset.scene = quick ? "lite" : "full";
+    gate.classList.toggle("fast", quick);
     gate.hidden = false;
     document.body.classList.add("shut");
     gate.dataset.finish = "running";
@@ -2996,6 +3051,18 @@ html[data-exhibit] .plainAudio{display:none}
     if (!intro) skipGate.focus({ preventScroll: true });
     deadline = setTimeout(() => finish(true), 6400);
     try {
+      if (quick) {
+        // 轻量转场不依赖动画库、音频、模型解码或任何网络响应。门合拢后才切换内容。
+        swapAt = setTimeout(once, 670);
+        endAt = setTimeout(() => finish(false), 2110);
+        if (window.NWaudio) window.NWaudio.gate(true).catch(() => {});
+        return;
+      }
+      // 重看完整版时只操作临时门扇，避免时间轴的行内样式留在下一次轻量切换上。
+      if (window.nwwLite) {
+        cleanDoors = gate.querySelector(".doors");
+        cleanDoors.replaceWith(cleanDoors.cloneNode(true));
+      }
       let frame2 = function() {
         if (done) return;
         const now = (performance.now() - started) / 1e3;
@@ -3198,9 +3265,10 @@ html[data-exhibit] .plainAudio{display:none}
     }
   };
   function navigate(dst, animate = false, first = false) {
+    if (window.nwwPendingReplay) window.nwwPendingReplay();
     if (dst === "spirit" || dst === "story") prepareView(dst);
     const action = () => present(dst);
-    if (animate && (!window.nwwLite || window.nwwReplay) && typeof openGate === "function") {
+    if (animate && typeof openGate === "function") {
       try {
         openGate(dst, action, first);
       } catch (e) {
@@ -3220,15 +3288,30 @@ html[data-exhibit] .plainAudio{display:none}
     e.preventDefault();
     const replay = link.hasAttribute("data-show");
     window.nwwReplay=false;
-    if(replay&&!window.gsap&&!matchMedia("(prefers-reduced-motion:reduce)").matches){
-      if(window.nwwPendingReplay)return;
-      const sc=document.createElement('script'),prev=link.textContent;
-      link.textContent='正在准备…';window.nwwPendingReplay=true;
-      const done=()=>{link.textContent=prev;window.nwwPendingReplay=false;clearTimeout(t);sc.onload=sc.onerror=null};
-      const t=setTimeout(done,12000);sc.onload=()=>{done();if(!document.hidden)link.click()};
-      sc.onerror=()=>{done();document.getElementById('problem').hidden=false};sc.src='lib/gsap.min.js';document.head.appendChild(sc);return;
+    if (replay && !window.gsap && !reduced.matches && !window.nwwReplayFallback) {
+      if (window.nwwPendingReplay) return;
+      const sc = document.createElement("script"), prev = link.textContent;
+      link.textContent = "正在准备…";
+      const done = () => {
+        link.textContent = prev;
+        window.nwwPendingReplay = null;
+        clearTimeout(timer);
+        sc.onload = sc.onerror = null;
+      };
+      const resume = () => {
+        done();
+        if (document.hidden || live) return;
+        window.nwwReplayFallback = !window.gsap;
+        try {link.click();} finally {window.nwwReplayFallback = false;}
+      };
+      window.nwwPendingReplay = done;
+      const timer = setTimeout(resume, 3500);
+      sc.onload = sc.onerror = resume;
+      sc.src = "lib/gsap.min.js";
+      document.head.appendChild(sc);
+      return;
     }
-    window.nwwReplay=replay;
+    window.nwwReplay = replay;
     const dst = replay ? "home" : link.hash.slice(1);
     if (!stages.includes(dst)) return;
     const active = clean();
@@ -3337,7 +3420,7 @@ html[data-exhibit] .plainAudio{display:none}
   window.nwwStart = function(withAudio, useDoor) {
     entry.hidden = true;
     for (const n of all("header,#hall,#quick,.skip")) n.inert = false;
-    if (audioBus && !(withAudio && !useDoor && audioBus.snapshot().enabled)) {
+    if (audioBus && !(withAudio && audioBus.snapshot().enabled)) {
       try {
         const track = audioBus.activate(withAudio);
         if (track && track.catch) track.catch(() => {
@@ -3350,7 +3433,7 @@ html[data-exhibit] .plainAudio{display:none}
     else if (clean() !== "home") navigate(clean(), false, true);
   };
   const visit = document.documentElement.getAttribute("data-visit");
-  if (visit || $("#insideHall").checked) window.nwwStart(visit === "music", false);
+  if (visit || $("#insideHall").checked) window.nwwStart(visit === "music", !!window.nwwLite);
   else for (const n of all("header,#hall,#quick,.skip")) n.inert = true;
   document.documentElement.setAttribute("data-exhibit", "ready");
 })();
